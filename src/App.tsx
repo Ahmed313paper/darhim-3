@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BarChart3,
+  Download,
   Eye,
   EyeOff,
   HandCoins,
@@ -45,8 +46,9 @@ import {
   saveSettingsToDb,
   saveTransactionToDb,
 } from './utils/db';
-import { DIRHAM_APP_VERSION } from './hooks/useInstallDetector';
+import { DIRHAM_APP_VERSION, useInstallDetector } from './hooks/useInstallDetector';
 import { DirhamIconAnimated } from './components/BrandMarks';
+import { SmartDownloadModal } from './components/SmartDownloadModal';
 import { NotifyOptions, SurplusChoice, TodayTab } from './components/TodayTab';
 import { SavingsTab } from './components/SavingsTab';
 import { DebtsTab } from './components/DebtsTab';
@@ -86,9 +88,11 @@ export default function App() {
   const [savings, setSavings] = useState<SavingsPot[]>([]);
   const [debts, setDebts] = useState<DebtRecord[]>([]);
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [focusAllowanceSignal, setFocusAllowanceSignal] = useState(0);
   const [toastState, setToastState] = useState<ToastState | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const { isInstalledApp } = useInstallDetector();
 
   const todayIso = useMemo(() => formatIsoDate(new Date()), []);
   const t = COPY[settings.language];
@@ -1056,6 +1060,20 @@ export default function App() {
 
             {(activeTab === 'today' || activeTab === 'savings' || activeTab === 'debts') && (
               <div className="flex items-center gap-1 shrink-0">
+                {activeTab === 'today' && !isInstalledApp && (
+                  <button
+                    type="button"
+                    onClick={() => setDownloadModalOpen(true)}
+                    aria-label={t.settings.smartDownloadTitle}
+                    className="relative w-9 h-9 rounded-xl flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-alt)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C87D3B] transition-colors"
+                  >
+                    <Download size={18} />
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1.5 end-1.5 w-2 h-2 rounded-full bg-[#D48C46] ring-2 ring-[var(--bg-canvas)]"
+                    />
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() =>
@@ -1234,6 +1252,13 @@ export default function App() {
           })}
         </div>
       </nav>
+
+      <SmartDownloadModal
+        isOpen={downloadModalOpen}
+        onClose={() => setDownloadModalOpen(false)}
+        language={settings.language}
+        onNotify={notify}
+      />
     </div>
   );
 }

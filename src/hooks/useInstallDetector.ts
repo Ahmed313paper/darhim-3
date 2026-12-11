@@ -8,17 +8,36 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
+function detectRuntimeInstalled(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const standaloneQuery = window.matchMedia?.('(display-mode: standalone)')?.matches ?? false;
+    const fullscreenQuery = window.matchMedia?.('(display-mode: fullscreen)')?.matches ?? false;
+    const iosStandalone =
+      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+    const androidTwa =
+      typeof document !== 'undefined' &&
+      typeof document.referrer === 'string' &&
+      document.referrer.startsWith('android-app://');
+
+    return standaloneQuery || fullscreenQuery || iosStandalone || androidTwa;
+  } catch {
+    return false;
+  }
+}
+
 export function useInstallDetector() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isInstalled, setIsInstalled] = useState(false);
+  const [isInstalledApp, setIsInstalledApp] = useState<boolean>(() => detectRuntimeInstalled());
   const [isIOS, setIsIOS] = useState(false);
   const [isAndroid, setIsAndroid] = useState(false);
 
   useEffect(() => {
-    const isStandalone =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
-    setIsInstalled(isStandalone);
+    const syncInstalledState = () => {
+      setIsInstalledApp(detectRuntimeInstalled());
+    };
+
+    syncInstalledState();
 
     const ua = window.navigator.userAgent.toLowerCase();
     setIsIOS(/iphone|ipad|ipod/.test(ua));
@@ -30,14 +49,21 @@ export function useInstallDetector() {
     };
 
     const onAppInstalled = () => {
-      setIsInstalled(true);
       setDeferredPrompt(null);
+      syncInstalledState();
     };
 
+    const standaloneMq = window.matchMedia?.('(display-mode: standalone)');
+    const fullscreenMq = window.matchMedia?.('(display-mode: fullscreen)');
+
+    standaloneMq?.addEventListener?.('change', syncInstalledState);
+    fullscreenMq?.addEventListener?.('change', syncInstalledState);
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
     window.addEventListener('appinstalled', onAppInstalled);
 
     return () => {
+      standaloneMq?.removeEventListener?.('change', syncInstalledState);
+      fullscreenMq?.removeEventListener?.('change', syncInstalledState);
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
       window.removeEventListener('appinstalled', onAppInstalled);
     };
@@ -48,8 +74,8 @@ export function useInstallDetector() {
     await deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
     if (outcome === 'accepted') {
-      setIsInstalled(true);
       setDeferredPrompt(null);
+      setIsInstalledApp(detectRuntimeInstalled());
       return true;
     }
     return false;
@@ -87,8 +113,10 @@ export function useInstallDetector() {
   return {
     version: DIRHAM_APP_VERSION,
     apkUrl: DIRHAM_APK_URL,
+    isInstalledApp,
+    isInstalled: isInstalledApp,
+    canPromptPwaInstall: Boolean(deferredPrompt),
     isInstallable: Boolean(deferredPrompt),
-    isInstalled,
     isIOS,
     isAndroid,
     install,
