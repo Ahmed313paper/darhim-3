@@ -709,10 +709,13 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                   })
                 }
                 placeholder={st.customCurrencyPlaceholder}
-                autoComplete="off"
+                autoComplete="one-time-code"
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
+                aria-autocomplete="none"
+                data-lpignore="true"
+                data-form-type="other"
                 className="w-full min-h-[46px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm font-semibold text-[var(--text-primary)] focus:outline-none focus:border-[#C87D3B]"
               />
             </div>
@@ -765,10 +768,13 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                         secondaryCurrencySymbol: e.target.value || '$',
                       })
                     }
-                    autoComplete="off"
+                    autoComplete="one-time-code"
                     autoCorrect="off"
                     autoCapitalize="off"
                     spellCheck={false}
+                    aria-autocomplete="none"
+                    data-lpignore="true"
+                    data-form-type="other"
                     className="w-full min-h-[46px] px-3.5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm font-bold mivra-mono text-[var(--text-primary)] focus:outline-none focus:border-[#C87D3B]"
                   />
                 </div>
@@ -932,10 +938,13 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
                 value={billTitle}
                 onChange={(e) => setBillTitle(e.target.value)}
                 placeholder={st.reservedBillNamePlaceholder}
-                autoComplete="off"
+                autoComplete="one-time-code"
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
+                aria-autocomplete="none"
+                data-lpignore="true"
+                data-form-type="other"
                 className="w-full min-h-[42px] px-3.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs sm:text-sm font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#C87D3B]"
               />
               <AmountInput
@@ -1195,8 +1204,16 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
 
             <input
               ref={fileInputRef}
+              name={`dirham_backup_file_${uid.replace(/:/g, '')}`}
               type="file"
               accept="application/json,.json"
+              autoComplete="one-time-code"
+              autoCorrect="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              aria-autocomplete="none"
+              data-lpignore="true"
+              data-form-type="other"
               className="hidden"
               onChange={(e) => {
                 const file = e.target.files?.[0];
@@ -1322,10 +1339,13 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
             value={newCatName}
             onChange={(e) => setNewCatName(e.target.value)}
             placeholder={st.categoryNamePlaceholder}
-            autoComplete="off"
+            autoComplete="one-time-code"
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}
+            aria-autocomplete="none"
+            data-lpignore="true"
+            data-form-type="other"
             className="w-full min-h-[48px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm font-semibold focus:outline-none focus:border-[#C87D3B]"
           />
           <div className="grid grid-cols-6 gap-2">
@@ -1390,10 +1410,13 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
               value={scLabel}
               onChange={(e) => setScLabel(e.target.value)}
               placeholder={settings.language === 'ar' ? 'مثال: خط الجامعة' : 'e.g. Commute'}
-              autoComplete="off"
+              autoComplete="one-time-code"
               autoCorrect="off"
               autoCapitalize="off"
               spellCheck={false}
+              aria-autocomplete="none"
+              data-lpignore="true"
+              data-form-type="other"
               className="w-full min-h-[46px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm font-semibold focus:outline-none focus:border-[#C87D3B]"
             />
           </div>

@@ -405,23 +405,26 @@ export const SavingsTab: React.FC<SavingsTabProps> = ({
         <div className="space-y-4">
           <div className="space-y-1.5">
             <label
-              htmlFor={`pot_name_${uid}`}
+              htmlFor={`vault_title_${uid}`}
               className="block text-xs font-semibold text-[var(--text-secondary)]"
             >
               {sv.potNameLabel}
             </label>
             <input
-              id={`pot_name_${uid}`}
-              name={`dirham_potname_${uid.replace(/:/g, '')}`}
+              id={`vault_title_${uid}`}
+              name={`dirham_vault_field_${uid.replace(/:/g, '')}`}
               type="text"
               value={potName}
               onChange={(e) => setPotName(e.target.value)}
               placeholder={sv.potNamePlaceholder}
               autoFocus
-              autoComplete="off"
+              autoComplete="one-time-code"
               autoCorrect="off"
               autoCapitalize="off"
               spellCheck={false}
+              aria-autocomplete="none"
+              data-lpignore="true"
+              data-form-type="other"
               className="w-full min-h-[48px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#C87D3B]"
             />
           </div>
@@ -590,10 +593,13 @@ export const SavingsTab: React.FC<SavingsTabProps> = ({
               value={txNote}
               onChange={(e) => setTxNote(e.target.value)}
               placeholder={sv.notePlaceholder}
-              autoComplete="off"
+              autoComplete="one-time-code"
               autoCorrect="off"
               autoCapitalize="off"
               spellCheck={false}
+              aria-autocomplete="none"
+              data-lpignore="true"
+              data-form-type="other"
               className="w-full min-h-[46px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#C87D3B]"
             />
           </div>

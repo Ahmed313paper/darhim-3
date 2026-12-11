@@ -593,23 +593,25 @@ export const DebtsTab: React.FC<DebtsTabProps> = ({
           {/* Person Name */}
           <div className="space-y-1.5">
             <label
-              htmlFor={`debt_person_${uid}`}
+              htmlFor={`debt_party_${uid}`}
               className="block text-xs font-semibold text-[var(--text-secondary)]"
             >
               {db.personNameLabel}
             </label>
             <input
-              id={`debt_person_${uid}`}
-              name={`dirham_person_${uid.replace(/:/g, '')}`}
+              id={`debt_party_${uid}`}
+              name={`dirham_entry_field_${uid.replace(/:/g, '')}`}
               type="text"
               value={personName}
               onChange={(e) => setPersonName(e.target.value)}
               placeholder={db.personNamePlaceholder}
               autoFocus
-              autoComplete="off"
+              autoComplete="one-time-code"
               autoCorrect="off"
               autoCapitalize="off"
               spellCheck={false}
+              aria-autocomplete="none"
+              data-lpignore="true"
               data-form-type="other"
               className="w-full min-h-[48px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#C87D3B]"
             />
@@ -651,10 +653,12 @@ export const DebtsTab: React.FC<DebtsTabProps> = ({
                 value={formNote}
                 onChange={(e) => setFormNote(e.target.value)}
                 placeholder={db.notePlaceholder}
-                autoComplete="off"
+                autoComplete="one-time-code"
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
+                aria-autocomplete="none"
+                data-lpignore="true"
                 data-form-type="other"
                 className="w-full min-h-[46px] px-3.5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#C87D3B]"
               />
@@ -935,10 +939,12 @@ export const DebtsTab: React.FC<DebtsTabProps> = ({
                 value={settleNote}
                 onChange={(e) => setSettleNote(e.target.value)}
                 placeholder={db.notePlaceholder}
-                autoComplete="off"
+                autoComplete="one-time-code"
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
+                aria-autocomplete="none"
+                data-lpignore="true"
                 data-form-type="other"
                 className="w-full min-h-[46px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#C87D3B]"
               />

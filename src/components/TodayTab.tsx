@@ -1083,10 +1083,13 @@ export const TodayTab: React.FC<TodayTabProps> = ({
                 value={entryNote}
                 onChange={(e) => setEntryNote(e.target.value)}
                 placeholder={td.notePlaceholder}
-                autoComplete="off"
+                autoComplete="one-time-code"
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
+                aria-autocomplete="none"
+                data-lpignore="true"
+                data-form-type="other"
                 className="w-full min-h-[46px] px-3.5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#C87D3B]"
               />
             </div>
@@ -1185,10 +1188,12 @@ export const TodayTab: React.FC<TodayTabProps> = ({
               value={burnNote}
               onChange={(e) => setBurnNote(e.target.value)}
               placeholder={td.notePlaceholder}
-              autoComplete="off"
+              autoComplete="one-time-code"
               autoCorrect="off"
               autoCapitalize="off"
               spellCheck={false}
+              aria-autocomplete="none"
+              data-lpignore="true"
               data-form-type="other"
               className="w-full min-h-[46px] px-3.5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#C87D3B]"
             />
@@ -1397,10 +1402,13 @@ export const TodayTab: React.FC<TodayTabProps> = ({
               value={sweepNewPotName}
               onChange={(e) => setSweepNewPotName(e.target.value)}
               placeholder={td.carryoverPotNamePlaceholder}
-              autoComplete="off"
+              autoComplete="one-time-code"
               autoCorrect="off"
               autoCapitalize="off"
               spellCheck={false}
+              aria-autocomplete="none"
+              data-lpignore="true"
+              data-form-type="other"
               className="w-full min-h-[46px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#C87D3B]"
             />
           </div>
@@ -1866,10 +1874,13 @@ export const TodayTab: React.FC<TodayTabProps> = ({
               value={carryoverNewPotName}
               onChange={(e) => setCarryoverNewPotName(e.target.value)}
               placeholder={td.carryoverPotNamePlaceholder}
-              autoComplete="off"
+              autoComplete="one-time-code"
               autoCorrect="off"
               autoCapitalize="off"
               spellCheck={false}
+              aria-autocomplete="none"
+              data-lpignore="true"
+              data-form-type="other"
               className="w-full min-h-[46px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#C87D3B]"
             />
           </div>
