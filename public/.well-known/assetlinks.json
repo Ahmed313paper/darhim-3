@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.dirham_sand.twa",
+        "sha256_cert_fingerprints": ["24:3E:0A:62:83:F1:65:BB:75:94:0C:4B:7B:38:02:71:09:41:EA:D8:59:48:AA:35:BF:A0:CE:4F:C0:D3:1C:ED"]
+      }
+    }]
