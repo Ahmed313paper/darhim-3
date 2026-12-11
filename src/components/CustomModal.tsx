@@ -13,7 +13,7 @@ interface CustomModalProps {
 }
 
 /**
- * Rule 7 & Rule 3: 100% Custom MIVRA Bottom Sheet (mobile) / Dialog (desktop)
+ * Rule 7 & Rule 3: 100% Custom MIRVA Bottom Sheet (mobile) / Dialog (desktop)
  * Wired with Multi-Step Android Back Guard.
  */
 export const CustomModal: React.FC<CustomModalProps> = ({

@@ -29,13 +29,13 @@ const WHATS_NEW_ITEMS = {
     'إضافة ميزة «المحروقات الجانبية» لتسجيل المصاريف الطارئة وفصلها عن مصروفك الاعتيادي، مع خيار الخصم من رصيد اليوم أو مخزوني.',
     'شريط ترحيل «فائض اليوم» بلمسة واحدة إلى مخزوني، وشريط تراجع فوري (4 ثوانٍ) للاختصارات السريعة.',
     'دعم الالتزامات المحجوزة للدورة، والربط الاختياري لتسوية الديون مع الرصيد، وورقة الإحصائيات السريعة.',
-    'توحيد واجهة الإعدادات بقالب MIVRA المدمج وتثبيت الإصدار V1.7 مع خصوصية محلية 100%.',
+    'توحيد واجهة الإعدادات بقالب MIRVA المدمج وتثبيت الإصدار V1.7 مع خصوصية محلية 100%.',
   ],
   en: [
     'Added "Side Burns" to log unexpected expenses separately from daily spending, with deduction from Today balance or My Savings.',
     'One-tap "Today\'s Surplus" sweep to My Savings, plus an instant 4-second Undo bar for quick shortcuts.',
     'Reserved cycle bills tracking, optional balance sync for debt settlements, and a quick cycle analytics sheet.',
-    'Unified Settings UI with the compact MIVRA design and V1.7 stability with 100% local privacy.',
+    'Unified Settings UI with the compact MIRVA design and V1.7 stability with 100% local privacy.',
   ],
 } as const;
 

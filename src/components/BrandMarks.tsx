@@ -7,7 +7,7 @@ interface DirhamIconProps {
 }
 
 /**
- * Rule 6: Custom MIVRA <DirhamIcon />
+ * Rule 6: Custom MIRVA <DirhamIcon />
  * Matches exact orientation of reference 73505.jpg:
  * - Solid #52270A background with flat pure white (#FFFFFF) geometry
  * - Top-left rounded folded spine (↖) with two parallel diagonal fold lines
@@ -111,7 +111,7 @@ export const DirhamIcon: React.FC<DirhamIconProps> = ({ size = 56, className = '
         <rect x="216" y="302" width="22" height="22" fill="#52270A" />
       </g>
 
-      {/* 5 detached white MIVRA pixel squares floating toward bottom-left corner */}
+      {/* 5 detached white MIRVA pixel squares floating toward bottom-left corner */}
       <rect x="84" y="328" width="32" height="32" fill="#FFFFFF" />
       <rect x="138" y="346" width="26" height="26" fill="#FFFFFF" />
       <rect x="180" y="392" width="24" height="24" fill="#FFFFFF" />
@@ -225,21 +225,21 @@ export const DirhamWordmark: React.FC<DirhamWordmarkProps> = ({ language, classN
   );
 };
 
-interface MivraBrownFooterLogoProps {
+interface MirvaBrownFooterLogoProps {
   className?: string;
 }
 
 /**
- * Official MIVRA Brown/White Split Leaf + MIVRA (brown A triangle) + ميرفا Footer Logo (Ref 73522.jpg)
+ * Official MIRVA Brown/White Split Leaf + MIRVA (brown A triangle) + ميرفا Footer Logo
  */
-export const MivraBrownFooterLogo: React.FC<MivraBrownFooterLogoProps> = ({ className = '' }) => {
+export const MirvaBrownFooterLogo: React.FC<MirvaBrownFooterLogoProps> = ({ className = '' }) => {
   return (
     <svg
       viewBox="0 0 360 272"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="MIVRA ميرفا"
+      aria-label="MIRVA ميرفا"
     >
       {/* Diagonal Split Leaf Icon (bottom-left to top-right) */}
       {/* Upper-left half + stem in solid pure white (#FFFFFF) */}
@@ -248,18 +248,18 @@ export const MivraBrownFooterLogo: React.FC<MivraBrownFooterLogoProps> = ({ clas
         fill="#FFFFFF"
       />
 
-      {/* Lower-right half in MIVRA signature brown (#52270A) with jagged pixel-stepped notch */}
+      {/* Lower-right half in MIRVA signature brown (#52270A) with jagged pixel-stepped notch */}
       <path
         d="M254 20 C209 54 170 92 137 134 C156 141 184 138 205 123 L213 115 L202 104 L212 94 L201 83 L212 72 L223 83 L233 73 L222 62 L231 53 C242 41 250 30 254 20 Z"
         fill="#52270A"
       />
 
-      {/* 3 detached MIVRA brown (#52270A) pixel squares floating to the right */}
+      {/* 3 detached MIRVA brown (#52270A) pixel squares floating to the right */}
       <rect x="242" y="64" width="9" height="9" fill="#52270A" />
       <rect x="228" y="84" width="13" height="13" fill="#52270A" />
       <rect x="252" y="82" width="8" height="8" fill="#52270A" />
 
-      {/* MIVRA geometric uppercase wordmark in pure white (#FFFFFF) */}
+      {/* MIRVA geometric uppercase wordmark in pure white (#FFFFFF) */}
       {/* M */}
       <path
         d="M42 216 V183 C42 179 45 176 49 176 C52 176 55 178 57 181 L70 202 L83 181 C85 178 88 176 91 176 C95 176 98 179 98 183 V216 H90 V188 L75 212 H65 L50 188 V216 H42 Z"
@@ -267,24 +267,24 @@ export const MivraBrownFooterLogo: React.FC<MivraBrownFooterLogoProps> = ({ clas
       />
       {/* I */}
       <rect x="114" y="176" width="9" height="40" rx="2" fill="#FFFFFF" />
-      {/* V */}
-      <path
-        d="M137 176 H146 L160 206 L174 176 H183 L165 216 H155 L137 176 Z"
-        fill="#FFFFFF"
-      />
       {/* R */}
       <path
-        d="M196 176 H222 C233 176 240 181 240 190 C240 197 235 202 227 203 L241 216 H230 L217 204 H205 V216 H196 V176 Z M205 183 V197 H221 C227 197 231 194 231 190 C231 186 227 183 221 183 H205 Z"
+        d="M137 176 H163 C174 176 181 181 181 190 C181 197 176 202 168 203 L182 216 H171 L158 204 H146 V216 H137 V176 Z M146 183 V197 H162 C168 197 172 194 172 190 C172 186 168 183 162 183 H146 Z"
         fill="#FFFFFF"
       />
-      {/* A with inner triangle filled in MIVRA brown (#52270A) */}
+      {/* V */}
+      <path
+        d="M195 176 H204 L218 206 L232 176 H241 L223 216 H213 L195 176 Z"
+        fill="#FFFFFF"
+      />
+      {/* A with inner triangle filled in MIRVA brown (#52270A) */}
       <path
         d="M252 216 L275 176 H287 L310 216 H298 L292 206 H270 L264 216 H252 Z"
         fill="#FFFFFF"
       />
       <path d="M271 203 H291 L281 184 L271 203 Z" fill="#52270A" />
 
-      {/* ميرفا Arabic subtitle directly beneath MIVRA in pure white (#FFFFFF) */}
+      {/* ميرفا Arabic subtitle directly beneath MIRVA in pure white (#FFFFFF) */}
       <g fill="#FFFFFF">
         {/* ا */}
         <rect x="118" y="226" width="5.5" height="27" rx="2.5" />
@@ -306,26 +306,26 @@ export const MivraBrownFooterLogo: React.FC<MivraBrownFooterLogoProps> = ({ clas
   );
 };
 
-interface MivraWordmarkProps {
+interface MirvaWordmarkProps {
   className?: string;
 }
 
 /**
- * Legacy compact MIVRA leaf wordmark export (preserved for compatibility)
+ * Legacy compact MIRVA leaf wordmark export (preserved for compatibility)
  */
-export const MivraWordmark: React.FC<MivraWordmarkProps> = ({ className = '' }) => {
+export const MirvaWordmark: React.FC<MirvaWordmarkProps> = ({ className = '' }) => {
   return (
     <svg
       viewBox="0 0 180 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="MIVRA"
+      aria-label="MIRVA"
     >
       <path d="M12 40 V14 L24 30 L36 14 V40" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
       <line x1="50" y1="14" x2="50" y2="40" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
-      <path d="M62 14 L73 40 L84 14" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M96 40 V14 H109 C115 14 118 18 118 23 C118 28 115 31 109 31 H96 M108 31 L119 40" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M62 40 V14 H75 C81 14 84 18 84 23 C84 28 81 31 75 31 H62 M74 31 L85 40" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M96 14 L107 40 L118 14" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M130 40 L141 14 L152 40" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M141 12 C141 6 146 3 151 3 C151 8 147 12 141 12 Z" fill="currentColor" />
       <path d="M149 12 C152 7 158 7 161 9 C159 13 154 14 149 12 Z" fill="currentColor" opacity="0.85" />
@@ -334,11 +334,11 @@ export const MivraWordmark: React.FC<MivraWordmarkProps> = ({ className = '' }) 
 };
 
 /**
- * Compact MIVRA Signature for Settings Footer:
+ * Compact MIRVA Signature for Settings Footer:
  * 26px diagonal split leaf (white upper-left + brown lower-right with notched edge + 3 pixels),
- * clean geometric MIVRA with #C67C3E inner A triangle, and ميرفا centered below.
+ * clean geometric MIRVA with #C67C3E inner A triangle, and ميرفا centered below.
  */
-export const MivraCompactSignature: React.FC = () => {
+export const MirvaCompactSignature: React.FC = () => {
   return (
     <div className="flex flex-col items-center justify-center gap-1 select-none">
       <svg
@@ -367,7 +367,7 @@ export const MivraCompactSignature: React.FC = () => {
         viewBox="0 0 280 42"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        aria-label="MIVRA"
+        aria-label="MIRVA"
       >
         {/* M */}
         <path
@@ -376,13 +376,13 @@ export const MivraCompactSignature: React.FC = () => {
         />
         {/* I */}
         <rect x="78" y="1" width="9" height="40" rx="2" fill="#FFFFFF" />
-        {/* V */}
-        <path d="M101 1 H110 L124 31 L138 1 H147 L129 41 H119 L101 1 Z" fill="#FFFFFF" />
         {/* R */}
         <path
-          d="M160 1 H186 C197 1 204 6 204 15 C204 22 199 27 191 28 L205 41 H194 L181 29 H169 V41 H160 V1 Z M169 8 V22 H185 C191 22 195 19 195 15 C195 11 191 8 185 8 H169 Z"
+          d="M101 1 H127 C138 1 145 6 145 15 C145 22 140 27 132 28 L146 41 H135 L122 29 H110 V41 H101 V1 Z M110 8 V22 H126 C132 22 136 19 136 15 C136 11 132 8 126 8 H110 Z"
           fill="#FFFFFF"
         />
+        {/* V */}
+        <path d="M159 1 H168 L182 31 L196 1 H205 L187 41 H177 L159 1 Z" fill="#FFFFFF" />
         {/* A with inner triangle tinted #C67C3E */}
         <path d="M216 41 L239 1 H251 L274 41 H262 L256 31 H234 L228 41 H216 Z" fill="#FFFFFF" />
         <path d="M235 28 H255 L245 9 L235 28 Z" fill="#C67C3E" />

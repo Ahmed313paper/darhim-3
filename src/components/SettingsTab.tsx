@@ -39,7 +39,7 @@ import {
   getShortcutLabel,
 } from '../utils/i18n';
 import { formatAmount } from '../utils/cycleEngine';
-import { DirhamIcon, MivraCompactSignature } from './BrandMarks';
+import { DirhamIcon, MirvaCompactSignature } from './BrandMarks';
 import { AmountInput } from './AmountInput';
 import { CATEGORY_ICON_KEYS, CategoryIcon } from './CategoryIcon';
 import { ConfirmModal, CustomModal, CustomPickerModal, PickerOption } from './CustomModal';
@@ -605,7 +605,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
         </div>
       </section>
 
-      {/* 4. Compact & Un-Clipped MIVRA Espresso Footer Card */}
+      {/* 4. Compact & Un-Clipped MIRVA Espresso Footer Card */}
       <footer
         className={`rounded-2xl border px-4 py-4 ${
           settings.theme === 'oled'
@@ -626,7 +626,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
         </div>
 
         <div className="mt-3.5 pt-3 border-t border-white/10 flex justify-center">
-          <MivraCompactSignature />
+          <MirvaCompactSignature />
         </div>
       </footer>
 
