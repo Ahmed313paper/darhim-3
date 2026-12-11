@@ -61,6 +61,21 @@ interface ToastState {
 }
 
 export default function App() {
+  useEffect(() => {
+    const suppressAutofill = (e: FocusEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) {
+        el.setAttribute('autocomplete', 'one-time-code');
+        el.setAttribute('autocorrect', 'off');
+        el.setAttribute('autocapitalize', 'off');
+        el.setAttribute('spellcheck', 'false');
+        el.setAttribute('name', 'dirham_' + Math.random().toString(36).slice(2, 7));
+      }
+    };
+    document.addEventListener('focusin', suppressAutofill);
+    return () => document.removeEventListener('focusin', suppressAutofill);
+  }, []);
+
   const [hydrated, setHydrated] = useState(false);
   const [showSplash, setShowSplash] = useState<boolean>(() => {
     try {
