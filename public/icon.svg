@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="116" fill="#52270A" />
+  <g transform="translate(256, 256) rotate(42) translate(-256, -256)">
+    <!-- Back (upper-left) banknote -->
+    <rect x="174" y="102" width="134" height="108" rx="4" fill="#FFFFFF" />
+    <rect x="188" y="116" width="106" height="80" fill="#52270A" />
+    <path d="M188 116 H214 A26 26 0 0 1 188 142 Z" fill="#FFFFFF" />
+    <path d="M294 116 H268 A26 26 0 0 0 294 142 Z" fill="#FFFFFF" />
+    <circle cx="240" cy="176" r="32" fill="#52270A" stroke="#FFFFFF" stroke-width="8.5" />
+    <circle cx="240" cy="176" r="20" fill="#FFFFFF" />
+
+    <!-- Front (lower-right) banknote -->
+    <rect x="228" y="124" width="152" height="96" rx="4" fill="#52270A" />
+    <rect x="236" y="132" width="138" height="84" rx="3" fill="#FFFFFF" />
+    <rect x="250" y="146" width="110" height="62" fill="#52270A" />
+    <path d="M250 146 H274 A24 24 0 0 1 250 170 Z" fill="#FFFFFF" />
+    <path d="M360 146 H336 A24 24 0 0 0 360 170 Z" fill="#FFFFFF" />
+    <circle cx="305" cy="194" r="32" fill="#52270A" stroke="#FFFFFF" stroke-width="8.5" />
+    <circle cx="305" cy="194" r="20" fill="#FFFFFF" />
+
+    <!-- Back cover outer rim -->
+    <rect x="254" y="206" width="150" height="166" rx="26" fill="#FFFFFF" />
+
+    <!-- Top-left folded spine arch -->
+    <path
+      d="M132 232 V202 C132 183 151 174 169 185 L188 197 L177 212 L160 201 C153 197 148 200 148 208 V232 Z"
+      fill="#FFFFFF"
+    />
+
+    <!-- Main folded wallet body -->
+    <rect
+      x="132"
+      y="206"
+      width="256"
+      height="168"
+      rx="26"
+      fill="#FFFFFF"
+      stroke="#52270A"
+      stroke-width="12"
+    />
+
+    <!-- Two parallel diagonal fold crease lines -->
+    <line x1="158" y1="224" x2="372" y2="224" stroke="#52270A" stroke-width="9" stroke-linecap="round" />
+    <line x1="158" y1="242" x2="372" y2="242" stroke="#52270A" stroke-width="9" stroke-linecap="round" />
+
+    <!-- Clasp flap on lower-right -->
+    <rect
+      x="314"
+      y="264"
+      width="86"
+      height="52"
+      rx="16"
+      fill="#FFFFFF"
+      stroke="#52270A"
+      stroke-width="11"
+    />
+    <rect x="331" y="282" width="16" height="16" rx="3" fill="#52270A" />
+
+    <!-- Bottom-left pixel dissolution notches -->
+    <rect x="148" y="346" width="24" height="28" fill="#52270A" />
+    <rect x="196" y="346" width="24" height="28" fill="#52270A" />
+    <rect x="244" y="346" width="22" height="28" fill="#52270A" />
+    <rect x="216" y="302" width="22" height="22" fill="#52270A" />
+  </g>
+
+  <!-- 5 detached white MIVRA pixel squares floating toward bottom-left -->
+  <rect x="84" y="328" width="32" height="32" fill="#FFFFFF" />
+  <rect x="138" y="346" width="26" height="26" fill="#FFFFFF" />
+  <rect x="180" y="392" width="24" height="24" fill="#FFFFFF" />
+  <rect x="130" y="400" width="18" height="18" fill="#FFFFFF" />
+  <rect x="94" y="422" width="14" height="14" fill="#FFFFFF" />
+</svg>

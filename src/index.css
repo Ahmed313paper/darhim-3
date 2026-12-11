@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mivra-brand: #52270A;
+  --mivra-copper: #9A4D18;
+  --mivra-copper-bright: #9A4D18;
+  --bg-canvas: #FAF6F2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F2EAE1;
+  --bg-nav: #FFFFFF;
+  --border-subtle: rgba(82, 39, 10, 0.14);
+  --border-strong: rgba(82, 39, 10, 0.24);
+  --text-primary: #23140B;
+  --text-secondary: #6E5849;
+  --text-muted: #8E7666;
+  --font-display: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
+  --font-sans: 'IBM Plex Sans Arabic', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+.dark {
+  --mivra-brand: #52270A;
+  --mivra-copper: #C87D3B;
+  --mivra-copper-bright: #C87D3B;
+  --bg-canvas: #140C07;
+  --bg-surface: #21140D;
+  --bg-surface-alt: #2C1B12;
+  --bg-nav: #21140D;
+  --border-subtle: rgba(217, 138, 60, 0.18);
+  --border-strong: rgba(217, 138, 60, 0.34);
+  --text-primary: #F5EAE0;
+  --text-secondary: #B8A394;
+  --text-muted: #8C7667;
+}
+
+.dark.theme-oled {
+  --mivra-brand: #52270A;
+  --mivra-copper: #D98A3C;
+  --mivra-copper-bright: #D98A3C;
+  --bg-canvas: #000000;
+  --bg-surface: #0B0908;
+  --bg-surface-alt: #14100E;
+  --bg-nav: #000000;
+  --border-subtle: rgba(200, 125, 59, 0.22);
+  --border-strong: rgba(200, 125, 59, 0.38);
+  --text-primary: #FFFFFF;
+  --text-secondary: #A8998E;
+  --text-muted: #7C6E64;
+}
+
+/* Rule 11: Non-Selectable UI Shell (allow text selection ONLY in input & textarea) */
+*,
+*::before,
+*::after {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+html,
+body,
+#root {
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+}
+
+/* Rule 1: Safe-Area Root Shell */
+.mivra-app-shell {
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.mivra-display {
+  font-family: var(--font-display);
+}
+
+.mivra-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly while preserving touch/wheel scrolling */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#dirham-print-summary {
+  display: none;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #1a120b !important;
+  }
+
+  .mivra-app-shell {
+    display: none !important;
+  }
+
+  #dirham-print-summary {
+    display: block !important;
+    padding: 24px;
+    background: #ffffff;
+    color: #1a120b;
+    font-family: var(--font-sans);
+  }
+}
+
