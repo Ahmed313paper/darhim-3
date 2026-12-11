@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { buildCacheBustedReloadUrl } from '../utils/platformDetect';
 
 export const DIRHAM_APP_VERSION = 'V1.7';
 export const DIRHAM_APK_URL = 'https://github.com/Ahmed313paper/project/releases/download/v1.7/dirham.apk';
@@ -82,32 +83,25 @@ export function useInstallDetector() {
   }, [deferredPrompt]);
 
   /**
-   * Clears service worker caches and forces SW update check while keeping IndexedDB intact.
+   * Unregisters all service workers, clears Cache Storage entries ONLY
+   * (never touching IndexedDB), and reloads with a fresh cache-busting timestamp.
    */
   const checkForAppUpdate = useCallback(async (): Promise<'updated' | 'up_to_date'> => {
-    let hadUpdate = false;
     try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((reg) => reg.unregister()));
+      }
       if ('caches' in window) {
         const keys = await caches.keys();
-        if (keys.length > 0) {
-          await Promise.all(keys.map((key) => caches.delete(key)));
-          hadUpdate = true;
-        }
-      }
-      if ('serviceWorker' in navigator) {
-        const reg = await navigator.serviceWorker.getRegistration();
-        if (reg) {
-          await reg.update();
-          if (reg.waiting) {
-            reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-            hadUpdate = true;
-          }
-        }
+        await Promise.all(keys.map((key) => caches.delete(key)));
       }
     } catch {
       // Ignore cache/SW errors on restricted origins
     }
-    return hadUpdate ? 'updated' : 'up_to_date';
+    const nextUrl = buildCacheBustedReloadUrl(window.location.href, Date.now());
+    window.location.replace(nextUrl);
+    return 'updated';
   }, []);
 
   return {
