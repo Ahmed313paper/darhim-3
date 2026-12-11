@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 export const DIRHAM_APP_VERSION = 'V1.7';
-export const DIRHAM_APK_URL = '';
+export const DIRHAM_APK_URL = 'https://github.com/Ahmed313paper/project/releases/download/v1.7/dirham.apk';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
